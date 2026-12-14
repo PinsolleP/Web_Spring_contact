@@ -1,0 +1,57 @@
+
+@startuml
+left to right direction
+
+actor "Utilisateur" as User
+
+rectangle "Application CONTACTS" {
+
+    package "Gestion des contacts" {
+        usecase "Consulter les contacts" as UC1
+        usecase "Consulter un contact" as UC2
+        usecase "Ajouter un contact" as UC3
+        usecase "Modifier un contact" as UC4
+        usecase "Supprimer un contact" as UC5
+    }
+
+    package "Gestion des catégories" {
+        usecase "Consulter les catégories" as UC6
+        usecase "Ajouter une catégorie" as UC7
+        usecase "Modifier une catégorie" as UC8
+        usecase "Supprimer une catégorie" as UC9
+        usecase "Associer une catégorie\nà un contact" as UC10
+    }
+
+    package "Recherche" {
+        usecase "Rechercher un contact" as UC11
+        usecase "Filtrer par catégorie" as UC12
+    }
+}
+
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+
+User --> UC6
+User --> UC7
+User --> UC8
+User --> UC9
+User --> UC10
+
+User --> UC11
+User --> UC12
+
+note right of UC9
+  Suppression autorisée uniquement
+  si aucun contact n'utilise
+  cette catégorie.
+end note
+
+note right of UC3
+  Nom, prénom et email obligatoires.
+  Email unique.
+end note
+
+@enduml
