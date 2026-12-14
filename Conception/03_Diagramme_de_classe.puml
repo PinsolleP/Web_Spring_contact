@@ -1,0 +1,131 @@
+
+@startuml
+skinparam classAttributeIconSize 0
+hide empty methods
+
+
+package "Model" {
+
+    class Contact {
+        - id : Long
+        - firstName : String
+        - lastName : String
+        - email : String
+        - phone : String
+        - address : String
+        - company : String
+        - notes : String
+        + getFullName() : String
+    }
+
+    class Category {
+        - id : Long
+        - name : String
+    }
+
+    Category "1" -- "0..*" Contact : contains
+}
+
+
+package "Controller" {
+
+    class ContactController {
+        + list() : String
+        + details(id : Long) : String
+        + create() : String
+        + save(contact : Contact) : String
+        + edit(id : Long) : String
+        + delete(id : Long) : String
+        + search(keyword : String) : String
+    }
+
+    class CategoryController {
+        + list() : String
+        + create() : String
+        + save(category : Category) : String
+        + edit(id : Long) : String
+        + delete(id : Long) : String
+    }
+}
+
+
+package "Service" {
+
+    class ContactService {
+        - contactRepository : ContactRepository
+        - categoryRepository : CategoryRepository
+        + getAllContacts() : List<Contact>
+        + getContactById(id : Long) : Contact
+        + saveContact(contact : Contact) : Contact
+        + deleteContact(id : Long) : void
+        + searchContacts(keyword : String) : List<Contact>
+    }
+
+    class CategoryService {
+        - categoryRepository : CategoryRepository
+        + getAllCategories() : List<Category>
+        + getCategoryById(id : Long) : Category
+        + saveCategory(category : Category) : Category
+        + deleteCategory(id : Long) : void
+    }
+}
+
+
+package "Repository" {
+
+    interface ContactRepository {
+        + findById(id : Long) : Optional<Contact>
+        + findByEmail(email : String) : Optional<Contact>
+        + findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCaseOrEmailContainingIgnoreCase(...) : List<Contact>
+        + save(contact : Contact) : Contact
+        + deleteById(id : Long) : void
+    }
+
+    interface CategoryRepository {
+        + findById(id : Long) : Optional<Category>
+        + findByNameIgnoreCase(name : String) : Optional<Category>
+        + existsByNameIgnoreCase(name : String) : boolean
+        + save(category : Category) : Category
+        + deleteById(id : Long) : void
+    }
+}
+
+
+package "Configuration" {
+
+    class DataInitializer {
+        + initialize() : void
+    }
+}
+
+
+package "Exception" {
+
+    class ContactNotFoundException
+    class CategoryNotFoundException
+    class CategoryInUseException
+
+    ContactNotFoundException --|> RuntimeException
+    CategoryNotFoundException --|> RuntimeException
+    CategoryInUseException --|> RuntimeException
+}
+
+
+ContactController --> ContactService
+CategoryController --> CategoryService
+
+ContactService --> ContactRepository
+ContactService --> CategoryRepository
+CategoryService --> CategoryRepository
+
+ContactRepository ..> Contact
+CategoryRepository ..> Category
+
+DataInitializer --> CategoryRepository
+
+ContactService ..> ContactNotFoundException
+ContactService ..> CategoryNotFoundException
+CategoryService ..> CategoryNotFoundException
+CategoryService ..> CategoryInUseException
+
+@enduml
