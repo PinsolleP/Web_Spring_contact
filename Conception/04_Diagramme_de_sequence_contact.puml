@@ -1,0 +1,58 @@
+
+@startuml
+title Séquence - Ajouter un contact
+
+actor Utilisateur
+participant ContactController
+participant ContactService
+participant ContactRepository
+database "Base de données" as DB
+
+activate Utilisateur
+Utilisateur -> ContactController : Ouvre le formulaire
+activate ContactController
+ContactController --> Utilisateur : Affiche le formulaire
+deactivate ContactController
+
+Utilisateur -> ContactController : Soumet les données du contact
+deactivate Utilisateur
+activate ContactController
+ContactController -> ContactService : saveContact(contact)
+deactivate ContactController
+
+activate ContactService
+ContactService -> ContactRepository : findByEmail(email)
+deactivate ContactService
+activate ContactRepository
+ContactRepository -> DB : Recherche l'email
+activate DB
+DB --> ContactRepository : Résultat de la recherche
+deactivate DB
+ContactRepository --> ContactService : Contact existant ou absent
+activate ContactService
+deactivate ContactRepository
+
+alt Email déjà utilisé
+    ContactService --> ContactController : Erreur : email déjà utilisé
+    deactivate ContactService
+    activate ContactController
+    ContactController --> Utilisateur : Affiche un message d'erreur
+    deactivate ContactController
+else Email disponible
+activate ContactService
+    ContactService -> ContactRepository : save(contact)
+    activate ContactRepository
+    ContactRepository -> DB : INSERT contact
+    activate DB
+    DB --> ContactRepository : Contact enregistré
+    deactivate DB
+    deactivate ContactRepository
+    ContactRepository --> ContactService : Contact enregistré
+    deactivate ContactService
+    activate ContactController
+    ContactService --> ContactController : Confirmation
+    ContactController --> Utilisateur : Redirige vers la liste des contacts
+    deactivate ContactController
+end
+
+@enduml
