@@ -1,0 +1,61 @@
+
+@startuml
+title Séquence - Supprimer une catégorie
+
+actor Utilisateur
+participant CategoryController
+participant CategoryService
+participant CategoryRepository
+database "Base de données" as DB
+
+activate Utilisateur
+Utilisateur -> CategoryController : Demande la suppression
+deactivate Utilisateur
+activate CategoryController
+CategoryController -> CategoryService : deleteCategory(id)
+deactivate CategoryController
+
+activate CategoryService
+CategoryService -> CategoryRepository : findById(id)
+deactivate CategoryService
+activate CategoryRepository
+CategoryRepository -> DB : Recherche la catégorie
+DB --> CategoryRepository : Résultat
+deactivate CategoryRepository
+activate CategoryService
+CategoryRepository --> CategoryService : Catégorie trouvée
+
+CategoryService -> CategoryRepository : existsByCategoryId(id)
+deactivate CategoryService
+
+activate CategoryRepository
+CategoryRepository -> DB : Vérifie les contacts associés
+DB --> CategoryRepository : Résultat
+deactivate CategoryRepository
+activate CategoryService
+CategoryRepository --> CategoryService : true ou false
+
+alt Catégorie utilisée par des contacts
+activate CategoryController
+    CategoryService --> CategoryController : CategoryInUseException
+    deactivate CategoryService
+    CategoryController --> Utilisateur : Affiche un message d'erreur
+    deactivate CategoryController
+else Aucun contact associé
+activate CategoryService
+    CategoryService -> CategoryRepository : deleteById(id)
+    deactivate CategoryService
+    activate CategoryRepository
+    CategoryRepository -> DB : DELETE catégorie
+    DB --> CategoryRepository : Suppression confirmée
+    deactivate CategoryRepository
+    activate CategoryService
+    CategoryRepository --> CategoryService : Confirmation
+    activate CategoryController
+    CategoryService --> CategoryController : Suppression réussie
+    deactivate CategoryService
+    CategoryController --> Utilisateur : Redirige vers les catégories
+    deactivate CategoryController
+end
+
+@enduml
