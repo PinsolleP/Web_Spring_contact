@@ -19,8 +19,10 @@ activate CategoryService
 CategoryService -> CategoryRepository : findById(id)
 deactivate CategoryService
 activate CategoryRepository
+activate DB
 CategoryRepository -> DB : Recherche la catégorie
 DB --> CategoryRepository : Résultat
+deactivate DB
 deactivate CategoryRepository
 activate CategoryService
 CategoryRepository --> CategoryService : Catégorie trouvée
@@ -29,8 +31,10 @@ CategoryService -> CategoryRepository : existsByCategoryId(id)
 deactivate CategoryService
 
 activate CategoryRepository
+activate DB
 CategoryRepository -> DB : Vérifie les contacts associés
 DB --> CategoryRepository : Résultat
+deactivate DB
 deactivate CategoryRepository
 activate CategoryService
 CategoryRepository --> CategoryService : true ou false
@@ -46,8 +50,10 @@ activate CategoryService
     CategoryService -> CategoryRepository : deleteById(id)
     deactivate CategoryService
     activate CategoryRepository
+    activate DB
     CategoryRepository -> DB : DELETE catégorie
     DB --> CategoryRepository : Suppression confirmée
+    deactivate DB
     deactivate CategoryRepository
     activate CategoryService
     CategoryRepository --> CategoryService : Confirmation
