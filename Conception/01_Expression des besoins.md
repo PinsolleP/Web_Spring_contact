@@ -88,11 +88,3 @@ Elle pourra permettre :
 - De conserver un historique des échanges.
 
 La gestion d'un véritable serveur de messagerie est exclue du périmètre.
-
-## 7. Évolutions possibles
-
-Plusieurs évolutions pourront être envisagées après la première version :
-
-- Gestion de plusieurs utilisateurs.
-- Authentification et gestion des comptes.
-- Gestion avancée des échanges avec les contacts.
