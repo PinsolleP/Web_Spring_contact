@@ -33,4 +33,5 @@ public interface ContactRepository extends JpaRepository<Contact, Long> {
      * @return a page of contacts belonging to the category
      */
     Page<Contact> findByCategory_Id(Long categoryId, Pageable pageable);
+
 }
