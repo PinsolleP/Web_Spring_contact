@@ -57,7 +57,7 @@ public class ContactService {
      * @return a page of matching contacts
      */
     public Page<Contact> searchContacts(String keyword, int page, int size){
-        return contactRepository.findByFirstnameContainingIgnoreCaseOrLastnameContainingIgnoreCaseOrEmailContainingIgnoreCase(keyword, keyword, keyword, PageRequest.of(page, size));
+        return contactRepository.findByFirstnameContainingIgnoreCaseOrLastnameContainingIgnoreCaseOrEmailContainingIgnoreCase(keyword, keyword, keyword, PageRequest.of(page, size, Sort.by("id")));
     }
 
     /**
@@ -82,6 +82,28 @@ public class ContactService {
      * @return the contact if found, or null if no contact exists with the given identifier
      */
     public Contact getContact(Long id) {
+
         return contactRepository.findById(id).orElse(null);
+    }
+
+    /**
+     * Deletes a contact by its identifier.
+     *
+     * @param id the identifier of the contact to delete
+     */
+    public void deleteContact(Long id) {
+        contactRepository.deleteById(id);
+    }
+
+    /**
+     * Saves a contact in the database.
+     *
+     * Creates a new contact or updates an existing one.
+     *
+     * @param contact the contact to save
+     * @return the saved contact
+     */
+    public Contact saveContact(Contact contact) {
+        return contactRepository.save(contact);
     }
 }
