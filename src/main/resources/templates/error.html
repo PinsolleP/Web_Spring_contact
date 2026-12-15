@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Erreur</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+
+<div class="container mt-5">
+
+    <div class="alert alert-danger">
+        <h2>Une erreur est survenue</h2>
+
+        <p th:text="${errorMessage}"></p>
+    </div>
+
+    <a th:href="@{/home}" class="btn btn-primary">
+        Retour à l'accueil
+    </a>
+
+</div>
+
+</body>
+</html>
