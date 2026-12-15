@@ -1,13 +1,75 @@
 package fr.fms.contacts.service;
 
+import fr.fms.contacts.model.Category;
 import fr.fms.contacts.repository.CategoryRepository;
 import fr.fms.contacts.repository.ContactRepository;
+import org.springframework.stereotype.Service;
 
+import java.util.List;
+
+@Service
 public class CategoryService {
 
     private final CategoryRepository categoryRepository;
+    private final ContactRepository contactRepository;
 
-    public CategoryService(CategoryRepository categoryRepository) {
+
+    public CategoryService(CategoryRepository categoryRepository, ContactRepository contactRepository) {
         this.categoryRepository = categoryRepository;
+        this.contactRepository = contactRepository;
+    }
+
+    /**
+     * Retrieves all categories.
+     *
+     * @return a list containing all categories
+     */
+    public List<Category> getAllCategories() {
+        return categoryRepository.findAll();
+    }
+
+    /**
+     * Deletes a category if it exists, is not the default "Autres" category
+     * and has no associated contacts.
+     *
+     * @param id the identifier of the category to delete
+     */
+    public void deleteCategory(Long id) {
+        Category category = getCategory(id);
+
+        if (category == null) {
+            return;
+        }
+
+        if (category.getName().equalsIgnoreCase("Autres")) {
+            return;
+        }
+
+        if (categoryRepository.existsByIdAndContactsIsNotEmpty(id)) {
+            return;
+        }
+        categoryRepository.deleteById(id);
+    }
+
+    /**
+     * Saves a category in the database.
+     *
+     * Creates a new category or updates an existing one.
+     *
+     * @param category the category to save
+     * @return the saved category
+     */
+    public Category saveCategory(Category category) {
+        return categoryRepository.save(category);
+    }
+
+    /**
+     * Retrieves a category by its identifier.
+     *
+     * @param id the category identifier
+     * @return the category if found, or null if no category exists with the given identifier
+     */
+    public Category getCategory(Long id) {
+        return categoryRepository.findById(id).orElse(null);
     }
 }
