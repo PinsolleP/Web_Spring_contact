@@ -1,5 +1,8 @@
 package fr.fms.contacts.service;
 
+import fr.fms.contacts.exception.CategoryHasContactsException;
+import fr.fms.contacts.exception.CategoryNotFoundException;
+import fr.fms.contacts.exception.ProtectedCategoryException;
 import fr.fms.contacts.model.Category;
 import fr.fms.contacts.repository.CategoryRepository;
 import fr.fms.contacts.repository.ContactRepository;
@@ -29,27 +32,39 @@ public class CategoryService {
     }
 
     /**
-     * Deletes a category if it exists, is not the default "Autres" category
+     * Deletes a category if it exists, is not protected
      * and has no associated contacts.
      *
      * @param id the identifier of the category to delete
+     * @throws CategoryNotFoundException if the category does not exist
+     * @throws ProtectedCategoryException if the category is protected
+     * @throws CategoryHasContactsException if the category contains contacts
      */
     public void deleteCategory(Long id) {
+
         Category category = getCategory(id);
 
         if (category == null) {
-            return;
+            throw new CategoryNotFoundException(
+                    "La catégorie demandée n'existe pas."
+            );
         }
 
-        if (category.getName().equalsIgnoreCase("Autres")) {
-            return;
+        if (category.getName().equalsIgnoreCase("autres")) {
+            throw new ProtectedCategoryException(
+                    "La catégorie Autres ne peut pas être supprimée."
+            );
         }
 
         if (categoryRepository.existsByIdAndContactsIsNotEmpty(id)) {
-            return;
+            throw new CategoryHasContactsException(
+                    "Impossible de supprimer une catégorie contenant des contacts."
+            );
         }
+
         categoryRepository.deleteById(id);
     }
+
 
     /**
      * Saves a category in the database.
