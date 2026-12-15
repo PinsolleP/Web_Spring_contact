@@ -14,17 +14,36 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+/**
+ * Handles HTTP requests related to contacts.
+ *
+ * Provides operations to display, create, update and delete contacts.
+ */
 @Controller
 public class ContactController {
 
     private final ContactService contactService;
     private final CategoryService categoryService;
 
+    /**
+     * Constructs the contact controller.
+     *
+     * @param contactService the contact service
+     * @param categoryService the category service
+     */
     public ContactController(ContactService contactService, CategoryService categoryService) {
         this.contactService = contactService;
         this.categoryService = categoryService;
     }
 
+    /**
+     * Displays the contact list with pagination and search functionality.
+     *
+     * @param model the model used to pass data to the view
+     * @param page the current page number
+     * @param keyword the search keyword
+     * @return the name of the contacts view
+     */
     @GetMapping("/home")
     public String home(Model model, @RequestParam(name ="page", defaultValue = "0")int page,
                        @RequestParam(name="keyword", defaultValue = "")String keyword){
@@ -38,6 +57,17 @@ public class ContactController {
         return "contacts";
     }
 
+    /**
+     * Deletes a contact and redirects to the contact list.
+     *
+     * Preserves the current page number and search keyword after deletion.
+     *
+     * @param id the identifier of the contact to delete
+     * @param page the current page number
+     * @param keyword the search keyword
+     * @param redirectAttributes attributes passed to the redirected request
+     * @return a redirect to the contact list
+     */
     @PostMapping("/delete")
     public String deleteContact(@RequestParam("id") Long id,
                             @RequestParam(name="page", defaultValue = "0")int page,
@@ -52,6 +82,14 @@ public class ContactController {
         return "redirect:/home";
     }
 
+    /**
+     * Displays the form for creating a new contact.
+     *
+     * Initializes an empty contact and retrieves all available categories.
+     *
+     * @param model the model used to pass data to the view
+     * @return the name of the contact form view
+     */
     @GetMapping("/contact")
     public String contact(Model model){
 
@@ -61,6 +99,17 @@ public class ContactController {
         return "contact";
     }
 
+    /**
+     * Validates and saves a contact.
+     *
+     * If validation fails, redisplays the contact form with validation errors
+     * and reloads the available categories.
+     *
+     * @param contact the contact to save
+     * @param bindingResult the result of the validation process
+     * @param model the model used to pass data to the view
+     * @return the contact form view if validation fails, or a redirect to the contact list
+     */
     @PostMapping("/save")
     public String saveContact(@ModelAttribute("contact") @Valid Contact contact, BindingResult bindingResult, Model model){
 
@@ -73,6 +122,15 @@ public class ContactController {
         return "redirect:/home";
     }
 
+    /**
+     * Displays the form for editing an existing contact.
+     *
+     * Retrieves the contact by its identifier and loads all available categories.
+     *
+     * @param model the model used to pass data to the view
+     * @param id the identifier of the contact to edit
+     * @return the name of the contact form view
+     */
     @GetMapping("/edit")
     public String editContact(Model model, @RequestParam("id") Long id) {
 
