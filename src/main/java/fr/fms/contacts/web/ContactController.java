@@ -1,10 +1,8 @@
 package fr.fms.contacts.web;
 
 import fr.fms.contacts.model.Contact;
-import fr.fms.contacts.repository.CategoryRepository;
 import fr.fms.contacts.service.CategoryService;
 import fr.fms.contacts.service.ContactService;
-import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
@@ -37,7 +35,7 @@ public class ContactController {
         model.addAttribute("keyword", keyword);
         model.addAttribute("categories", categoryService.getAllCategories());
 
-        return "articles";
+        return "contacts";
     }
 
     @PostMapping("/delete")
@@ -55,9 +53,9 @@ public class ContactController {
     }
 
     @GetMapping("/contact")
-    public String article(Model model){
+    public String contact(Model model){
 
-        model.addAttribute("article", new Contact());
+        model.addAttribute("contact", new Contact());
         model.addAttribute("categories", categoryService.getAllCategories());
 
         return "contact";
@@ -73,6 +71,16 @@ public class ContactController {
 
         contactService.saveContact(contact);
         return "redirect:/home";
+    }
+
+    @GetMapping("/edit")
+    public String editContact(Model model, @RequestParam("id") Long id) {
+
+        Contact contact = contactService.getContact(id);
+        model.addAttribute("contact", contact);
+        model.addAttribute("categories", categoryService.getAllCategories());
+
+        return "contact";
     }
 }
 
