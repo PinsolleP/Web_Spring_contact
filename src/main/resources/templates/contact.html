@@ -62,6 +62,45 @@
                         </div>
                     </div>
 
+
+                    <div class="row g-3 mt-1">
+
+                        <div class="col-md-6">
+                            <label class="form-label">Téléphone</label>
+                            <input type="text"
+                                   class="form-control"
+                                   th:field="*{phone}"
+                                   placeholder="Téléphone">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Entreprise</label>
+                            <input type="text"
+                                   class="form-control"
+                                   th:field="*{company}"
+                                   placeholder="Entreprise">
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label">Adresse</label>
+                            <input type="text"
+                                   class="form-control"
+                                   th:field="*{address}"
+                                   placeholder="Adresse">
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label">Notes</label>
+                            <textarea class="form-control"
+                                      th:field="*{notes}"
+                                      rows="3"
+                                      placeholder="Informations complémentaires">
+                            </textarea>
+                        </div>
+
+                    </div>
+
+
                 </div>
 
 
