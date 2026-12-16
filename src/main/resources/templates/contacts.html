@@ -111,6 +111,11 @@
                                 <td th:text="${contact.category.name}"></td>
 
                                 <td class="text-center">
+                                    <a th:href="@{/detail(id=${contact.id})}"
+                                       class="btn btn-sm btn-outline-info">
+                                        Voir
+                                    </a>
+
                                     <a th:href="@{/edit(id=${contact.id})}"
                                        class="btn btn-sm btn-outline-primary">
                                         Modifier
