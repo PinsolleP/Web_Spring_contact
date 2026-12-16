@@ -45,13 +45,22 @@ public class ContactController {
      * @return the name of the contacts view
      */
     @GetMapping("/home")
-    public String home(Model model, @RequestParam(name ="page", defaultValue = "0")int page,
-                       @RequestParam(name="keyword", defaultValue = "")String keyword){
+    public String home(Model model,
+                       @RequestParam(name="page", defaultValue = "0")int page,
+                       @RequestParam(name="keyword", defaultValue = "")String keyword,
+                       @RequestParam(name="categoryId", required = false) Long categoryId){
 
-        Page<Contact> contacts = contactService.searchContacts(keyword, page, 5);
+        Page<Contact> contacts;
+
+        if (categoryId != null) {
+            contacts = contactService.getContactsByCategory(categoryId, page, 5);
+        } else {
+            contacts = contactService.searchContacts(keyword, page, 5);
+        }
 
         model.addAttribute("listContact", contacts);
         model.addAttribute("keyword", keyword);
+        model.addAttribute("categoryId", categoryId);
         model.addAttribute("categories", categoryService.getAllCategories());
         model.addAttribute("totalContacts", contactService.countContacts());
         model.addAttribute("totalCategories", categoryService.countCategories());
