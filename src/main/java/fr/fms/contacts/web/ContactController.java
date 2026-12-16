@@ -53,6 +53,7 @@ public class ContactController {
         model.addAttribute("listContact", contacts);
         model.addAttribute("keyword", keyword);
         model.addAttribute("categories", categoryService.getAllCategories());
+        model.addAttribute("totalContacts", contactService.countContacts());
 
         return "contacts";
     }
