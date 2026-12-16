@@ -1,0 +1,45 @@
+<!Doctype html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title layout:title-pattern="$CONTENT_TITLE - CONTACTS">CONTACTS</title>
+
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+
+<body>
+<nav class="navbar navbar-dark" style="background-color: #1e293b;">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" th:href="@{/home}">
+            MES CONTACTS
+        </a>
+
+        <div class="navbar-nav flex-row gap-3">
+            <a class="nav-link" th:href="@{/home}">
+                Accueil
+            </a>
+
+            <a class="nav-link" th:href="@{/contact}">
+                Ajouter un contact
+            </a>
+
+            <a class="nav-link" th:href="@{/categories}">
+                Gestion des catégories
+            </a>
+        </div>
+    </div>
+</nav>
+<main class="container mt-4"
+      layout:fragment="content">
+</main>
+<footer class="container mt-4 text-secondary">
+
+</footer>
+</body>
+</html>
