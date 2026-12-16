@@ -1,5 +1,6 @@
 package fr.fms.contacts.web;
 
+import fr.fms.contacts.exception.ContactNotFoundException;
 import fr.fms.contacts.model.Contact;
 import fr.fms.contacts.service.CategoryService;
 import fr.fms.contacts.service.ContactService;
@@ -150,6 +151,27 @@ public class ContactController {
         model.addAttribute("categories", categoryService.getAllCategories());
 
         return "contact";
+    }
+
+    /**
+     * Displays the details of a contact.
+     *
+     * @param id the identifier of the contact
+     * @param model the model used to pass data to the view
+     * @return the contact detail view
+     */
+    @GetMapping("/detail")
+    public String detailContact(Model model, @RequestParam("id") Long id) {
+
+        Contact contact = contactService.getContact(id);
+
+        if (contact == null) {
+            throw new ContactNotFoundException("Contact not found with id: " + id);
+        }
+
+        model.addAttribute("contact", contact);
+
+        return "contact-detail";
     }
 }
 
