@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Mes contacts</title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <h1>Mon carnet d'adresses</h1>
+    <p class="text-secondary">Gérez facilement votre carnet de contacts.</p>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h6 class="text-secondary">Total des contacts</h6>
+            <h2 class="fw-bold" th:text="${totalContacts}">0</h2>
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>
