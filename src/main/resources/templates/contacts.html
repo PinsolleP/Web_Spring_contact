@@ -15,17 +15,53 @@
     <h1>Mon carnet d'adresses</h1>
     <p class="text-secondary">Gérez facilement votre carnet de contacts.</p>
 
-    <div class="card shadow-sm mb-4 d-inline-block">
-        <div class="card-body">
-            <h6 class="text-secondary">Total des contacts</h6>
-            <h2 class="fw-bold" th:text="${totalContacts}">0</h2>
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h6 class="text-secondary">Total des contacts</h6>
+                    <h2 class="fw-bold" th:text="${totalContacts}">0</h2>
+                </div>
+            </div>
         </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h6 class="text-secondary">Nombre de catégories</h6>
+                    <h2 class="fw-bold" th:text="${totalCategories}">0</h2>
+                </div>
+            </div>
+        </div>
+
     </div>
 
-    <div class="card shadow-sm mb-4 d-inline-block">
+    <div class="card shadow-sm mb-4">
         <div class="card-body">
-            <h6 class="text-secondary">Nombre de catégories</h6>
-            <h2 class="fw-bold" th:text="${totalCategories}">0</h2>
+
+            <form th:action="@{/home}" method="get">
+
+                <div class="row g-3">
+
+                    <div class="col-md-9">
+                        <input type="text"
+                               class="form-control"
+                               name="keyword"
+                               th:value="${keyword}"
+                               placeholder="Rechercher par nom, prénom ou email...">
+                    </div>
+
+                    <div class="col-md-3">
+                        <button type="submit" class="btn btn-primary w-100">
+                            Rechercher
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+
         </div>
     </div>
 
