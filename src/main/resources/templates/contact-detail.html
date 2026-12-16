@@ -15,39 +15,51 @@
     <h1 class="fw-bold mb-4">Fiche contact</h1>
 
     <div class="card shadow-sm">
-        <div class="card-body">
+        <div class="card-body p-4">
 
-            <h4 class="fw-bold mb-3"
-                th:text="${contact.firstname + ' ' + contact.lastname}">
-                Prénom Nom
-            </h4>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="fw-bold mb-0"
+                    th:text="${contact.firstname + ' ' + contact.lastname}">
+                    Prénom Nom
+                </h4>
 
-            <p><strong>Email :</strong>
-                <span th:text="${contact.email}"></span>
-            </p>
+                <span class="badge bg-primary"
+                      th:text="${contact.category.name}">
+            Catégorie
+        </span>
+            </div>
 
-            <p><strong>Téléphone :</strong>
-                <span th:text="${contact.phone}"></span>
-            </p>
+            <div class="row g-4">
 
-            <p><strong>Adresse :</strong>
-                <span th:text="${contact.address}"></span>
-            </p>
+                <div class="col-md-6">
+                    <p class="text-secondary mb-1">Email</p>
+                    <p class="fw-semibold" th:text="${contact.email}"></p>
 
-            <p><strong>Entreprise :</strong>
-                <span th:text="${contact.company}"></span>
-            </p>
+                    <p class="text-secondary mb-1">Téléphone</p>
+                    <p class="fw-semibold" th:text="${contact.phone}"></p>
 
-            <p><strong>Catégorie :</strong>
-                <span th:text="${contact.category.name}"></span>
-            </p>
+                    <p class="text-secondary mb-1">Entreprise</p>
+                    <p class="fw-semibold" th:text="${contact.company}"></p>
+                </div>
 
-            <p><strong>Notes :</strong>
-                <span th:text="${contact.notes}"></span>
-            </p>
+                <div class="col-md-6">
+                    <p class="text-secondary mb-1">Adresse</p>
+                    <p class="fw-semibold" th:text="${contact.address}"></p>
 
-            <a th:href="@{/home}" class="btn btn-outline-secondary mt-3">
-                Retour
+                    <p class="text-secondary mb-1">Notes</p>
+                    <p class="fw-semibold" th:text="${contact.notes}"></p>
+                </div>
+
+            </div>
+
+            <hr>
+
+            <a th:href="@{/home}" class="btn btn-outline-secondary">
+                Retour à la liste
+            </a>
+
+            <a th:href="@{/edit(id=${contact.id})}" class="btn btn-primary">
+                Modifier
             </a>
 
         </div>
