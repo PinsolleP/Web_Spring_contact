@@ -15,10 +15,17 @@
     <h1>Mon carnet d'adresses</h1>
     <p class="text-secondary">Gérez facilement votre carnet de contacts.</p>
 
-    <div class="card shadow-sm mb-4">
+    <div class="card shadow-sm mb-4 d-inline-block">
         <div class="card-body">
             <h6 class="text-secondary">Total des contacts</h6>
             <h2 class="fw-bold" th:text="${totalContacts}">0</h2>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4 d-inline-block">
+        <div class="card-body">
+            <h6 class="text-secondary">Nombre de catégories</h6>
+            <h2 class="fw-bold" th:text="${totalCategories}">0</h2>
         </div>
     </div>
 
