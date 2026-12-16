@@ -44,7 +44,7 @@
 
                 <div class="row g-3">
 
-                    <div class="col-md-9">
+                    <div class="col-md-6">
                         <input type="text"
                                class="form-control"
                                name="keyword"
@@ -52,7 +52,19 @@
                                placeholder="Rechercher par nom, prénom ou email...">
                     </div>
 
-                    <div class="col-md-3">
+                    <div class="col-md-4">
+                        <select class="form-select" name="categoryId">
+                            <option value="">Toutes les catégories</option>
+
+                            <option th:each="category : ${categories}"
+                                    th:value="${category.id}"
+                                    th:text="${category.name}"
+                                    th:selected="${category.id == categoryId}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-2">
                         <button type="submit" class="btn btn-primary w-100">
                             Rechercher
                         </button>
