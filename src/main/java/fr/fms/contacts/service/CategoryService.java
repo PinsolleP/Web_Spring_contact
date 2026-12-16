@@ -87,4 +87,13 @@ public class CategoryService {
     public Category getCategory(Long id) {
         return categoryRepository.findById(id).orElse(null);
     }
+
+    /**
+     * Returns the total number of categories.
+     *
+     * @return the number of categories
+     */
+    public long countCategories() {
+        return categoryRepository.count();
+    }
 }
