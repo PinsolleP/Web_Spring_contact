@@ -101,6 +101,44 @@
                     </div>
 
 
+                    <div class="row g-3 mt-1">
+
+                        <div class="col-md-6">
+                            <label class="form-label">Catégorie *</label>
+
+                            <select class="form-select"
+                                    th:field="*{category}">
+                                <option value="">Choisir une catégorie</option>
+
+                                <option th:each="category : ${categories}"
+                                        th:value="${category.id}"
+                                        th:text="${category.name}">
+                                </option>
+                            </select>
+
+                            <div class="text-danger small"
+                                 th:errors="*{category}">
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <hr class="my-4">
+
+                <div class="d-flex justify-content-end gap-2">
+
+                    <a th:href="@{/home}"
+                       class="btn btn-outline-secondary">
+                        Annuler
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Enregistrer
+                    </button>
+
                 </div>
 
 
