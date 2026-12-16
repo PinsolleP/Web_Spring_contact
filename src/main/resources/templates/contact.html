@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Formulaire contact</title>
+</head>
+
+<body>
+
+
+<main layout:fragment="content">
+
+    <h1 class="fw-bold mb-2">Ajouter un contact</h1>
+    <p class="text-secondary mb-4">
+        Renseignez les informations du contact.
+    </p>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+
+            <form th:action="@{/save}"
+                  th:object="${contact}"
+                  method="post">
+
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Prénom *</label>
+                        <input type="text"
+                               class="form-control"
+                               th:field="*{firstname}"
+                               placeholder="Prénom">
+                        <div class="text-danger small"
+                             th:errors="*{firstname}">
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Nom *</label>
+                        <input type="text"
+                               class="form-control"
+                               th:field="*{lastname}"
+                               placeholder="Nom">
+                        <div class="text-danger small"
+                             th:errors="*{lastname}">
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label">Adresse email *</label>
+                        <input type="email"
+                               class="form-control"
+                               th:field="*{email}"
+                               placeholder="exemple@email.com">
+                        <div class="text-danger small"
+                             th:errors="*{email}">
+                        </div>
+                    </div>
+
+                </div>
+
+
+            </form>
+
+        </div>
+    </div>
+
+</main>
+
+
+</body>
+</html>
