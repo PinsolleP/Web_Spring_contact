@@ -44,7 +44,7 @@
 
                 <div class="row g-3">
 
-                    <div class="col-md-6">
+                    <div class="col-md-5">
                         <input type="text"
                                class="form-control"
                                name="keyword"
@@ -52,7 +52,7 @@
                                placeholder="Rechercher par nom, prénom ou email...">
                     </div>
 
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <select class="form-select" name="categoryId">
                             <option value="">Toutes les catégories</option>
 
@@ -70,9 +70,120 @@
                         </button>
                     </div>
 
+                    <div class="col-md-2">
+                        <a th:href="@{/home}"
+                           class="btn btn-outline-secondary w-100 d-flex align-items-center justify-content-center">
+                            Réinitialiser
+                        </a>
+                    </div>
+
                 </div>
 
             </form>
+
+            <!-- Contacts table -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+
+                    <h5 class="fw-bold mb-3">Mes contacts</h5>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+
+                            <thead class="table-light">
+                            <tr>
+                                <th>Prénom</th>
+                                <th>Nom</th>
+                                <th>Email</th>
+                                <th>Téléphone</th>
+                                <th>Catégorie</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                            </thead>
+
+                            <tbody>
+                            <tr th:each="contact : ${listContact.content}">
+
+                                <td th:text="${contact.firstname}"></td>
+                                <td th:text="${contact.lastname}"></td>
+                                <td th:text="${contact.email}"></td>
+                                <td th:text="${contact.phone}"></td>
+                                <td th:text="${contact.category.name}"></td>
+
+                                <td class="text-center">
+                                    <a th:href="@{/edit(id=${contact.id})}"
+                                       class="btn btn-sm btn-outline-primary">
+                                        Modifier
+                                    </a>
+
+                                    <form th:action="@{/delete}" method="post"
+                                          class="d-inline">
+                                        <input type="hidden" name="id"
+                                               th:value="${contact.id}">
+                                        <input type="hidden" name="page"
+                                               th:value="${listContact.number}">
+                                        <input type="hidden" name="keyword"
+                                               th:value="${keyword}">
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger"
+                                                onclick="return confirm('Supprimer ce contact ?')">
+                                            Supprimer
+                                        </button>
+                                    </form>
+                                </td>
+
+                            </tr>
+                            </tbody>
+
+                        </table>
+
+                        <!-- Pagination -->
+                        <nav th:if="${listContact.totalPages > 1}"
+                             aria-label="Pagination des contacts">
+
+                            <ul class="pagination justify-content-center">
+
+                                <li class="page-item"
+                                    th:classappend="${listContact.first} ? 'disabled'">
+
+                                    <a class="page-link"
+                                       th:href="@{/home(page=${listContact.number - 1},
+                               keyword=${keyword},
+                               categoryId=${categoryId})}">
+                                        Précédent
+                                    </a>
+                                </li>
+
+                                <li class="page-item"
+                                    th:each="i : ${#numbers.sequence(0, listContact.totalPages - 1)}"
+                                    th:classappend="${i == listContact.number} ? 'active'">
+
+                                    <a class="page-link"
+                                       th:href="@{/home(page=${i},
+                               keyword=${keyword},
+                               categoryId=${categoryId})}"
+                                       th:text="${i + 1}">
+                                    </a>
+                                </li>
+
+                                <li class="page-item"
+                                    th:classappend="${listContact.last} ? 'disabled'">
+
+                                    <a class="page-link"
+                                       th:href="@{/home(page=${listContact.number + 1},
+                               keyword=${keyword},
+                               categoryId=${categoryId})}">
+                                        Suivant
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </nav>
+                    </div>
+
+                </div>
+            </div>
 
         </div>
     </div>
