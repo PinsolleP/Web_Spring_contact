@@ -5,6 +5,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
+import java.io.IOException;
+
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -63,6 +65,26 @@ public class GlobalExceptionHandler {
             HttpServletResponse response) {
 
         response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+        model.addAttribute("errorMessage", exception.getMessage());
+
+        return "error";
+    }
+
+    /**
+     * Handles requests for contacts that do not exist.
+     *
+     * @param exception the exception thrown when a contact is not found
+     * @param model the model used to pass data to the view
+     * @param response the HTTP response
+     * @return the error view
+     */
+    @ExceptionHandler(ContactNotFoundException.class)
+    public String handleContactNotFound(
+            ContactNotFoundException exception,
+            Model model,
+            HttpServletResponse response) throws IOException {
+
+        response.setStatus(HttpServletResponse.SC_NOT_FOUND);
         model.addAttribute("errorMessage", exception.getMessage());
 
         return "error";
