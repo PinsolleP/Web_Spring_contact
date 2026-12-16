@@ -106,4 +106,13 @@ public class ContactService {
     public Contact saveContact(Contact contact) {
         return contactRepository.save(contact);
     }
+
+    /**
+     * Returns the total number of contacts.
+     *
+     * @return the number of contacts
+     */
+    public long countContacts() {
+        return contactRepository.count();
+    }
 }
