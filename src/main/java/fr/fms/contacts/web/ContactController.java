@@ -13,7 +13,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.Path;
+import java.util.UUID;
 
 /**
  * Handles HTTP requests related to contacts.
@@ -23,6 +30,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @Controller
 public class ContactController {
 
+    private final Path uploadDir = Paths.get("uploads");
     private final ContactService contactService;
     private final CategoryService categoryService;
 
@@ -123,11 +131,34 @@ public class ContactController {
      * @return the contact form view if validation fails, or a redirect to the contact list
      */
     @PostMapping("/save")
-    public String saveContact(@ModelAttribute("contact") @Valid Contact contact, BindingResult bindingResult, Model model){
+    public String saveContact(@ModelAttribute("contact") @Valid Contact contact,
+                              BindingResult bindingResult,
+                              Model model,
+                              @RequestParam(value = "photo", required = false) MultipartFile photo){
 
         if(bindingResult.hasErrors()){
             model.addAttribute("categories", categoryService.getAllCategories());
             return "contact";
+        }
+
+        if (photo != null && !photo.isEmpty()) {
+            try {
+                Files.createDirectories(uploadDir);
+
+                String extension = photo.getOriginalFilename()
+                        .substring(photo.getOriginalFilename().lastIndexOf("."));
+
+                String photoName = UUID.randomUUID() + extension;
+
+                Path filePath = uploadDir.resolve(photoName);
+
+                Files.copy(photo.getInputStream(), filePath);
+
+                contact.setPhotoName(photoName);
+
+            } catch (IOException e) {
+                throw new RuntimeException("Unable to save contact photo", e);
+            }
         }
 
         contactService.saveContact(contact);
