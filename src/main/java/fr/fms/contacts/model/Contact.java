@@ -36,6 +36,8 @@ public class Contact {
     @Column(columnDefinition = "TEXT")  // big capacity with text
     private String notes;
 
+    private String photoName;
+
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
     @ManyToOne
