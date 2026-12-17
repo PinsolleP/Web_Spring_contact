@@ -24,7 +24,8 @@
 
             <form th:action="@{/save}"
                   th:object="${contact}"
-                  method="post">
+                  method="post"
+                  enctype="multipart/form-data">
 
                 <input type="hidden" th:field="*{id}">
 
@@ -97,6 +98,15 @@
                                       rows="3"
                                       placeholder="Informations complémentaires">
                             </textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="photo" class="form-label">Photo du contact</label>
+                            <input type="file"
+                                   class="form-control"
+                                   id="photo"
+                                   name="photo"
+                                   accept="image/*">
                         </div>
 
                     </div>
